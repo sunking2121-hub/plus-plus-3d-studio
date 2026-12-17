@@ -28,7 +28,7 @@ class App {
     this.slowMode = true;
     this.rawModel = this.models[0];
     this.currentModel = this.slowMode
-      ? expandModelSteps(this.rawModel, 2)
+      ? expandModelSteps(this.rawModel, 1)
       : this.rawModel;
     this.currentStepIndex = 0;
     this.soundEnabled = true;
@@ -87,7 +87,7 @@ class App {
     this.elBtnSlowMode.addEventListener('click', () => {
       this.slowMode = !this.slowMode;
       this.elBtnSlowMode.textContent = this.slowMode
-        ? '🐢 細分步驟：開'
+        ? '🐢 每次 1 片：開'
         : '📋 標準步驟';
       this.elBtnSlowMode.classList.toggle('active', this.slowMode);
       this._loadModel(this.rawModel.id);
@@ -233,7 +233,7 @@ class App {
   _loadModel(modelId) {
     const found = this.models.find((m) => m.id === modelId) || this.models[0];
     this.rawModel = found;
-    this.currentModel = this.slowMode ? expandModelSteps(found, 2) : found;
+    this.currentModel = this.slowMode ? expandModelSteps(found, 1) : found;
     this.elModelSelect.value = found.id;
     this.currentStepIndex = 0;
     this.viewer.setModel(this.currentModel, 0);

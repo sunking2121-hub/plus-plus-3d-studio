@@ -15,10 +15,10 @@ export const BUILTIN_MODELS = [
 ];
 
 /**
- * Splits multi-piece steps into smaller micro-steps (max 2 pieces each)
- * so young children can follow along one or two bricks at a time.
+ * Splits multi-piece steps into single-brick micro-steps (1 piece each)
+ * so young children can follow along one brick at a time.
  */
-export function expandModelSteps(model, maxPerStep = 2) {
+export function expandModelSteps(model, maxPerStep = 1) {
   const expanded = [];
   let counter = 1;
 
