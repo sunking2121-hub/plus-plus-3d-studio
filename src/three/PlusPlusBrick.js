@@ -108,19 +108,21 @@ export function getPlusPlusGeometry() {
   shape.lineTo(-2.5, 0.5);
   shape.closePath();
 
-  const extrudeDepth = 0.96;
+  const extrudeDepth = 0.88;
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth: extrudeDepth,
-    bevelEnabled: false,
+    bevelEnabled: true,
+    bevelThickness: 0.05,
+    bevelSize: 0.035,
+    bevelSegments: 2,
     curveSegments: 1,
   });
 
-  // Center along Z so brick occupies [-0.48, +0.48]
+  // Center along Z so brick occupies [-0.49, +0.49]
   geom.translate(0, 0, -extrudeDepth / 2);
   geom.computeVertexNormals();
 
   sharedGeometry = geom;
-  sharedEdgesGeometry = new THREE.EdgesGeometry(geom, 20);
   return sharedGeometry;
 }
 
@@ -131,36 +133,10 @@ function getBrickMaterial(colorKey) {
   const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
   const mat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(palette.hex),
-    roughness: 0.58,
-    metalness: 0.0,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1,
+    roughness: 0.42,
+    metalness: 0.02,
   });
   materialCache.set(colorKey, mat);
-  return mat;
-}
-
-function getEdgeMaterial(colorKey) {
-  if (edgeMaterialCache.has(colorKey)) {
-    return edgeMaterialCache.get(colorKey);
-  }
-  const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
-  let lineColor;
-  if (colorKey === 'black') {
-    lineColor = new THREE.Color('#8d96a6');
-  } else if (colorKey === 'darkGreen' || colorKey === 'brown' || colorKey === 'purple') {
-    lineColor = new THREE.Color('#14171c');
-  } else if (colorKey === 'white' || colorKey === 'cream' || colorKey === 'yellow') {
-    lineColor = new THREE.Color('#5a6270');
-  } else {
-    lineColor = new THREE.Color(palette.border).lerp(new THREE.Color('#111317'), 0.4);
-  }
-  const mat = new THREE.LineBasicMaterial({
-    color: lineColor,
-    transparent: false,
-  });
-  edgeMaterialCache.set(colorKey, mat);
   return mat;
 }
 
@@ -175,16 +151,12 @@ function getEdgeMaterial(colorKey) {
  */
 export function createPlusPlusMesh(piece) {
   let geom;
-  let edgesGeom;
   if (piece.shape === 'baseplate') {
     geom = getBaseplateGeometry();
-    edgesGeom = sharedBaseplateEdges;
   } else if (piece.shape === 'hub') {
     geom = getHubGeometry();
-    edgesGeom = sharedHubEdges;
   } else {
     geom = getPlusPlusGeometry();
-    edgesGeom = sharedEdgesGeometry;
   }
 
   const baseMat = getBrickMaterial(piece.color);
@@ -194,12 +166,6 @@ export function createPlusPlusMesh(piece) {
   const mesh = new THREE.Mesh(geom, mat);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-
-  const edges = new THREE.LineSegments(
-    edgesGeom,
-    getEdgeMaterial(piece.color).clone()
-  );
-  mesh.add(edges);
 
   mesh.position.set(piece.pos[0], piece.pos[1], piece.pos[2]);
 
