@@ -1,0 +1,15 @@
+{
+  "name": "plus-plus-3d-studio",
+  "version": "1.0.0",
+  "description": "3D 360-degree interactive Plus-Plus building guide for kindergarteners with high-res printable JPG export",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0",
+    "vite": "^6.2.0"
+  }
+}
