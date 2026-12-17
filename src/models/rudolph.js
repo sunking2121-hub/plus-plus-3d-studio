@@ -9,12 +9,12 @@ export const rudolphModel = {
     {
       "step": 1,
       "group": "body",
-      "tip": "先拿 4 片棕色積木直立放好，當作麋鹿的四條腿。",
+      "tip": "先做兩組一樣的支架：每組用 1 片直立棕色，把另 1 片橫著從上往下卡進頂端凹槽！",
       "pieces": [
         {
           "color": "brown",
           "pos": [
-            -2,
+            0,
             2,
             2
           ],
@@ -32,27 +32,27 @@ export const rudolphModel = {
         {
           "color": "brown",
           "pos": [
-            1,
-            2,
+            0,
+            5,
             2
           ],
           "rot": [
             0,
             0,
-            90
+            0
           ],
           "enterOffset": [
             0,
-            2,
+            3,
             0
           ]
         },
         {
           "color": "brown",
           "pos": [
-            -2,
+            0,
             2,
-            1
+            -2
           ],
           "rot": [
             0,
@@ -69,17 +69,17 @@ export const rudolphModel = {
           "color": "brown",
           "pos": [
             0,
-            2,
-            0
+            5,
+            -2
           ],
           "rot": [
             0,
             0,
-            90
+            0
           ],
           "enterOffset": [
             0,
-            2,
+            3,
             0
           ]
         }
@@ -93,9 +93,9 @@ export const rudolphModel = {
         {
           "color": "brown",
           "pos": [
-            0,
-            5,
-            2
+            -1,
+            6,
+            1
           ],
           "rot": [
             90,
@@ -112,7 +112,7 @@ export const rudolphModel = {
           "color": "brown",
           "pos": [
             0,
-            5,
+            7,
             -1
           ],
           "rot": [
@@ -156,7 +156,7 @@ export const rudolphModel = {
           "pos": [
             0,
             4,
-            -1
+            0
           ],
           "rot": [
             90,
@@ -173,8 +173,8 @@ export const rudolphModel = {
           "color": "brown",
           "pos": [
             0,
-            3,
-            -2
+            2,
+            -3
           ],
           "rot": [
             90,
@@ -197,7 +197,7 @@ export const rudolphModel = {
         {
           "color": "brown",
           "pos": [
-            -4,
+            -3,
             3,
             2
           ],
@@ -380,7 +380,7 @@ export const rudolphModel = {
         {
           "color": "brown",
           "pos": [
-            0,
+            -1,
             9,
             1
           ],
