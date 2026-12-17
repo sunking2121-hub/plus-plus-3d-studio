@@ -25,11 +25,9 @@ class App {
   constructor() {
     this.customModels = this._loadCustomModels();
     this.models = [...BUILTIN_MODELS, ...this.customModels];
-    this.slowMode = true;
+    this.slowMode = false;
     this.rawModel = this.models[0];
-    this.currentModel = this.slowMode
-      ? expandModelSteps(this.rawModel, 1)
-      : this.rawModel;
+    this.currentModel = this.rawModel;
     this.currentStepIndex = 0;
     this.soundEnabled = true;
     this.exportMode = 'single';
