@@ -98,7 +98,7 @@ export const rudolphModel = {
       tip: '加上 1 片棕色下巴和 1 片亮晶晶的紅色鼻頭！',
       pieces: [
         { color: 'brown', pos: [0, 6.4, 4.4], rot: [90, 0, 0], enterOffset: [0, -1.5, 2] },
-        { color: 'red', pos: [0, 7.8, 5.0], rot: [90, 0, 90], enterOffset: [0, 1.5, 2.5] },
+        { color: 'red', pos: [0, 7.4, 5.0], rot: [90, 0, 90], enterOffset: [0, 1.5, 2.5] },
       ],
     },
     {
@@ -107,9 +107,9 @@ export const rudolphModel = {
       tip: '在頭頂左右兩側各裝上 2 片米色的鹿角！',
       pieces: [
         { color: 'cream', pos: [-1.8, 10.8, 2.0], rot: [0, 90, 90], enterOffset: [-1.5, 2.5, 0] },
-        { color: 'cream', pos: [-1.8, 12.2, 1.4], rot: [0, 90, 0], enterOffset: [-1.5, 3, 0] },
+        { color: 'cream', pos: [-2.8, 12.2, 1.4], rot: [0, 90, 0], enterOffset: [-1.5, 3, 0] },
         { color: 'cream', pos: [1.8, 10.8, 2.0], rot: [0, 90, 90], enterOffset: [1.5, 2.5, 0] },
-        { color: 'cream', pos: [1.8, 12.2, 1.4], rot: [0, 90, 0], enterOffset: [1.5, 3, 0] },
+        { color: 'cream', pos: [2.8, 12.2, 1.4], rot: [0, 90, 0], enterOffset: [1.5, 3, 0] },
       ],
     },
     {
