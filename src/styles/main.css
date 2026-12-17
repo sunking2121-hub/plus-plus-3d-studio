@@ -129,6 +129,12 @@ body {
   background: #ffe3cf;
 }
 
+.btn-soft.active {
+  background: #d8f3dc;
+  color: #1b4332;
+  border-color: #74c69d;
+}
+
 .btn-accent {
   background: var(--accent);
   color: #4a2c00;

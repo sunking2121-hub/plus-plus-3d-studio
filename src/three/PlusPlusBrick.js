@@ -27,6 +27,7 @@ let sharedBaseplateEdges = null;
 let sharedHubGeom = null;
 let sharedHubEdges = null;
 const materialCache = new Map();
+const stripedMaterialCache = new Map();
 const edgeMaterialCache = new Map();
 
 function getBaseplateGeometry() {
@@ -126,17 +127,57 @@ export function getPlusPlusGeometry() {
   return sharedGeometry;
 }
 
-function getBrickMaterial(colorKey) {
-  if (materialCache.has(colorKey)) {
-    return materialCache.get(colorKey);
+function getBrickMaterial(colorKey, striped = false) {
+  const cache = striped ? stripedMaterialCache : materialCache;
+  if (cache.has(colorKey)) {
+    return cache.get(colorKey);
   }
   const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
+
+  if (!striped) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(palette.hex),
+      roughness: 0.42,
+      metalness: 0.02,
+    });
+    cache.set(colorKey, mat);
+    return mat;
+  }
+
+  // Create diagonal hatched stripe texture matching Plus-Plus 3D step highlight
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = palette.hex;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const isLight =
+    colorKey === 'white' || colorKey === 'cream' || colorKey === 'yellow';
+  ctx.strokeStyle = isLight
+    ? 'rgba(45, 52, 64, 0.36)'
+    : 'rgba(255, 255, 255, 0.58)';
+  ctx.lineWidth = 10;
+
+  for (let i = -128; i < 256; i += 24) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 128, 128);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(0.35, 0.35);
+  tex.colorSpace = THREE.SRGBColorSpace;
+
   const mat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(palette.hex),
-    roughness: 0.42,
+    map: tex,
+    roughness: 0.4,
     metalness: 0.02,
   });
-  materialCache.set(colorKey, mat);
+  cache.set(colorKey, mat);
   return mat;
 }
 
@@ -149,7 +190,8 @@ function getBrickMaterial(colorKey) {
  * - Height (3 units) along Y
  * - Thickness (1 unit) along Z
  */
-export function createPlusPlusMesh(piece) {
+export function createPlusPlusMesh(piece, options = {}) {
+  const { striped = false } = options;
   let geom;
   if (piece.shape === 'baseplate') {
     geom = getBaseplateGeometry();
@@ -159,7 +201,7 @@ export function createPlusPlusMesh(piece) {
     geom = getPlusPlusGeometry();
   }
 
-  const baseMat = getBrickMaterial(piece.color);
+  const baseMat = getBrickMaterial(piece.color, striped);
   // Clone material per mesh only when highlighting/opacity animation is needed
   const mat = baseMat.clone();
 

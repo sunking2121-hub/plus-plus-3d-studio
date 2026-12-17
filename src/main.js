@@ -1,4 +1,8 @@
-import { BUILTIN_MODELS, getStepPartsSummary } from './models/index.js';
+import {
+  BUILTIN_MODELS,
+  expandModelSteps,
+  getStepPartsSummary,
+} from './models/index.js';
 import { BRICK_COLORS, getPlusPlusSvg } from './three/PlusPlusBrick.js';
 import { SceneViewer } from './three/SceneViewer.js';
 import {
@@ -21,7 +25,11 @@ class App {
   constructor() {
     this.customModels = this._loadCustomModels();
     this.models = [...BUILTIN_MODELS, ...this.customModels];
-    this.currentModel = this.models[0];
+    this.slowMode = true;
+    this.rawModel = this.models[0];
+    this.currentModel = this.slowMode
+      ? expandModelSteps(this.rawModel, 2)
+      : this.rawModel;
     this.currentStepIndex = 0;
     this.soundEnabled = true;
     this.exportMode = 'single';
@@ -50,6 +58,7 @@ class App {
     this.elBtnPrev = document.getElementById('btnPrev');
     this.elBtnNext = document.getElementById('btnNext');
     this.elBtnReplay = document.getElementById('btnReplay');
+    this.elBtnSlowMode = document.getElementById('btnSlowMode');
     this.elBtnAutoRotate = document.getElementById('btnAutoRotate');
     this.elBtnSoundToggle = document.getElementById('btnSoundToggle');
 
@@ -73,6 +82,15 @@ class App {
     this.elBtnReplay.addEventListener('click', () => {
       this._playTone(520, 0.08);
       this.viewer.replayStepAnimation();
+    });
+
+    this.elBtnSlowMode.addEventListener('click', () => {
+      this.slowMode = !this.slowMode;
+      this.elBtnSlowMode.textContent = this.slowMode
+        ? '🐢 細分步驟：開'
+        : '📋 標準步驟';
+      this.elBtnSlowMode.classList.toggle('active', this.slowMode);
+      this._loadModel(this.rawModel.id);
     });
 
     this.elBtnAutoRotate.addEventListener('click', () => {
@@ -214,10 +232,11 @@ class App {
 
   _loadModel(modelId) {
     const found = this.models.find((m) => m.id === modelId) || this.models[0];
-    this.currentModel = found;
+    this.rawModel = found;
+    this.currentModel = this.slowMode ? expandModelSteps(found, 2) : found;
     this.elModelSelect.value = found.id;
     this.currentStepIndex = 0;
-    this.viewer.setModel(found, 0);
+    this.viewer.setModel(this.currentModel, 0);
     this._updateUI();
   }
 

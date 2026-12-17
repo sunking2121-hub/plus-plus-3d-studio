@@ -144,7 +144,7 @@ export class SceneViewer {
       }
 
       for (const piece of s.pieces || []) {
-        const mesh = createPlusPlusMesh(piece);
+        const mesh = createPlusPlusMesh(piece, { striped: isCurrentStep });
         this.modelGroup.add(mesh);
 
         if (isCurrentStep) {
@@ -336,11 +336,7 @@ export function renderStepSnapshot(model, stepIndex, width = 1200, height = 960)
     if (activeGroup !== 'all' && stepGroup !== activeGroup) continue;
 
     for (const piece of s.pieces || []) {
-      const mesh = createPlusPlusMesh(piece);
-      if (i === stepIndex) {
-        mesh.material.emissive.set('#ffb703');
-        mesh.material.emissiveIntensity = 0.12;
-      }
+      const mesh = createPlusPlusMesh(piece, { striped: i === stepIndex });
       group.add(mesh);
 
       const p = mesh.userData.basePos;
