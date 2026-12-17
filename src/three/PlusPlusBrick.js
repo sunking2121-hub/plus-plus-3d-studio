@@ -133,6 +133,9 @@ function getBrickMaterial(colorKey) {
     color: new THREE.Color(palette.hex),
     roughness: 0.58,
     metalness: 0.0,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
   });
   materialCache.set(colorKey, mat);
   return mat;
@@ -145,18 +148,17 @@ function getEdgeMaterial(colorKey) {
   const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
   let lineColor;
   if (colorKey === 'black') {
-    lineColor = new THREE.Color('#9aa3b2');
+    lineColor = new THREE.Color('#8d96a6');
   } else if (colorKey === 'darkGreen' || colorKey === 'brown' || colorKey === 'purple') {
     lineColor = new THREE.Color('#14171c');
   } else if (colorKey === 'white' || colorKey === 'cream' || colorKey === 'yellow') {
-    lineColor = new THREE.Color('#4a505c');
+    lineColor = new THREE.Color('#5a6270');
   } else {
-    lineColor = new THREE.Color(palette.border).lerp(new THREE.Color('#111317'), 0.45);
+    lineColor = new THREE.Color(palette.border).lerp(new THREE.Color('#111317'), 0.4);
   }
   const mat = new THREE.LineBasicMaterial({
     color: lineColor,
-    transparent: true,
-    opacity: colorKey === 'black' ? 0.85 : 0.9,
+    transparent: false,
   });
   edgeMaterialCache.set(colorKey, mat);
   return mat;
