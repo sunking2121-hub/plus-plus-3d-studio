@@ -108,22 +108,19 @@ export function getPlusPlusGeometry() {
   shape.lineTo(-2.5, 0.5);
   shape.closePath();
 
-  const extrudeDepth = 0.88;
+  const extrudeDepth = 0.96;
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth: extrudeDepth,
-    bevelEnabled: true,
-    bevelThickness: 0.05,
-    bevelSize: 0.035,
-    bevelSegments: 2,
+    bevelEnabled: false,
     curveSegments: 1,
   });
 
-  // Center along Z so brick occupies [-0.49, +0.49]
+  // Center along Z so brick occupies [-0.48, +0.48]
   geom.translate(0, 0, -extrudeDepth / 2);
   geom.computeVertexNormals();
 
   sharedGeometry = geom;
-  sharedEdgesGeometry = new THREE.EdgesGeometry(geom, 32);
+  sharedEdgesGeometry = new THREE.EdgesGeometry(geom, 20);
   return sharedGeometry;
 }
 
@@ -134,8 +131,8 @@ function getBrickMaterial(colorKey) {
   const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
   const mat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(palette.hex),
-    roughness: colorKey === 'white' ? 0.35 : 0.32,
-    metalness: 0.04,
+    roughness: 0.58,
+    metalness: 0.0,
   });
   materialCache.set(colorKey, mat);
   return mat;
@@ -146,14 +143,20 @@ function getEdgeMaterial(colorKey) {
     return edgeMaterialCache.get(colorKey);
   }
   const palette = BRICK_COLORS[colorKey] || BRICK_COLORS.red;
-  const lineColor =
-    colorKey === 'black'
-      ? new THREE.Color('#4a5260')
-      : new THREE.Color(palette.border);
+  let lineColor;
+  if (colorKey === 'black') {
+    lineColor = new THREE.Color('#9aa3b2');
+  } else if (colorKey === 'darkGreen' || colorKey === 'brown' || colorKey === 'purple') {
+    lineColor = new THREE.Color('#14171c');
+  } else if (colorKey === 'white' || colorKey === 'cream' || colorKey === 'yellow') {
+    lineColor = new THREE.Color('#4a505c');
+  } else {
+    lineColor = new THREE.Color(palette.border).lerp(new THREE.Color('#111317'), 0.45);
+  }
   const mat = new THREE.LineBasicMaterial({
     color: lineColor,
     transparent: true,
-    opacity: colorKey === 'black' ? 0.55 : 0.38,
+    opacity: colorKey === 'black' ? 0.85 : 0.9,
   });
   edgeMaterialCache.set(colorKey, mat);
   return mat;
