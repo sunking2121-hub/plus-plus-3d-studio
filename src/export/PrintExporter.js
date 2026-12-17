@@ -40,92 +40,102 @@ export async function generateSingleStepJpg(model, stepIndex) {
   const stepData = model.steps[stepIndex];
   const parts = getStepPartsSummary(stepData);
 
-  // Background
-  ctx.fillStyle = '#fff5f2';
+  // Pure white ink-saving background
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
 
-  // Outer frame
-  ctx.fillStyle = '#c81d25';
-  ctx.fillRect(0, 0, W, 240);
+  // Clean ink-saving header with bottom border
+  ctx.strokeStyle = '#2b2d42';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(90, 220);
+  ctx.lineTo(W - 90, 220);
+  ctx.stroke();
 
   // Header text
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#1a1a1a';
   ctx.font = 'bold 92px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`${model.emoji || '🧱'} ${model.title} — 積木步驟教學卡`, 100, 122);
+  ctx.fillText(`${model.emoji || '🧱'} ${model.title} — 積木步驟教學卡`, 100, 118);
 
-  // Step pill on top right
-  drawRoundedRect(ctx, W - 560, 48, 460, 144, 72);
-  ctx.fillStyle = '#ffd166';
+  // Step pill on top right (outlined, ink-saving)
+  drawRoundedRect(ctx, W - 560, 44, 460, 140, 70);
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.fillStyle = '#5c1414';
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#2b2d42';
+  ctx.stroke();
+  ctx.fillStyle = '#1a1a1a';
   ctx.font = 'bold 74px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(
     `第 ${stepData.step} / ${model.steps.length} 步`,
     W - 330,
-    122
+    116
   );
   ctx.textAlign = 'left';
 
   // Main 3D Snapshot Card
   const cardX = 90;
-  const cardY = 300;
+  const cardY = 270;
   const cardW = 2280;
-  const cardH = 1780;
-  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+  const cardH = 1810;
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 44);
   ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#f3c6c3';
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#4a4e69';
   ctx.stroke();
 
   const snapshotUrl = renderStepSnapshot(model, stepIndex, 1800, 1400);
   const snapshotImg = await loadImage(snapshotUrl);
   ctx.save();
-  drawRoundedRect(ctx, cardX + 20, cardY + 20, cardW - 40, cardH - 40, 36);
+  drawRoundedRect(ctx, cardX + 20, cardY + 20, cardW - 40, cardH - 40, 34);
   ctx.clip();
   ctx.drawImage(snapshotImg, cardX + 40, cardY + 40, cardW - 80, cardH - 80);
   ctx.restore();
 
-  // Big Step Number badge inside snapshot corner
-  drawRoundedRect(ctx, cardX + 48, cardY + 48, 180, 180, 40);
-  ctx.fillStyle = '#c81d25';
-  ctx.fill();
+  // Big Step Number badge inside snapshot corner (outlined)
+  drawRoundedRect(ctx, cardX + 48, cardY + 48, 176, 176, 38);
   ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#2b2d42';
+  ctx.stroke();
+  ctx.fillStyle = '#1a1a1a';
   ctx.font = 'bold 104px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(`${stepData.step}`, cardX + 138, cardY + 142);
+  ctx.fillText(`${stepData.step}`, cardX + 136, cardY + 140);
   ctx.textAlign = 'left';
 
   // Right Panel: Parts Needed
   const sideX = 2430;
-  const sideY = 300;
+  const sideY = 270;
   const sideW = W - sideX - 90;
-  const sideH = 1780;
-  drawRoundedRect(ctx, sideX, sideY, sideW, sideH, 48);
+  const sideH = 1810;
+  drawRoundedRect(ctx, sideX, sideY, sideW, sideH, 44);
   ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#f3c6c3';
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#4a4e69';
   ctx.stroke();
 
-  ctx.fillStyle = '#2b2d42';
+  ctx.fillStyle = '#1a1a1a';
   ctx.font = 'bold 68px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
   ctx.fillText('本步驟需要積木', sideX + 70, sideY + 110);
 
-  ctx.strokeStyle = '#f0e0de';
-  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#cccccc';
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(sideX + 60, sideY + 175);
   ctx.lineTo(sideX + sideW - 60, sideY + 175);
   ctx.stroke();
 
   if (parts.length === 0) {
-    ctx.fillStyle = '#c81d25';
+    ctx.fillStyle = '#1a1a1a';
     ctx.font = 'bold 64px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
     ctx.fillText('🎉 組合步驟', sideX + 70, sideY + 320);
-    ctx.fillStyle = '#555';
+    ctx.fillStyle = '#444444';
     ctx.font = '50px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
     ctx.fillText('把前面做好的部分', sideX + 70, sideY + 430);
     ctx.fillText('合體在一起就完成！', sideX + 70, sideY + 510);
@@ -134,19 +144,19 @@ export async function generateSingleStepJpg(model, stepIndex) {
     for (const part of parts) {
       const palette = BRICK_COLORS[part.color] || BRICK_COLORS.red;
       drawRoundedRect(ctx, sideX + 60, py - 85, sideW - 120, 190, 32);
-      ctx.fillStyle = '#fff9f7';
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.lineWidth = 4;
-      ctx.strokeStyle = '#f2d9d5';
+      ctx.strokeStyle = '#bbbbbb';
       ctx.stroke();
 
       drawPlusPlusIcon2D(ctx, sideX + 200, py + 10, 42, part.color);
 
-      ctx.fillStyle = '#2b2d42';
+      ctx.fillStyle = '#1a1a1a';
       ctx.font = 'bold 62px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
       ctx.fillText(palette.label, sideX + 350, py + 12);
 
-      ctx.fillStyle = '#c81d25';
+      ctx.fillStyle = '#1a1a1a';
       ctx.font = 'bold 84px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(`× ${part.count}`, sideX + sideW - 100, py + 14);
@@ -156,17 +166,17 @@ export async function generateSingleStepJpg(model, stepIndex) {
     }
   }
 
-  // Bottom Tip Bar
+  // Bottom Tip Bar (white + clean border)
   const tipY = 2140;
   const tipH = 250;
   drawRoundedRect(ctx, 90, tipY, W - 180, tipH, 40);
-  ctx.fillStyle = '#fff0cc';
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = '#ffd166';
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#4a4e69';
   ctx.stroke();
 
-  ctx.fillStyle = '#5c3c00';
+  ctx.fillStyle = '#1a1a1a';
   ctx.font = 'bold 56px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
   ctx.fillText(`💡 小提示：${stepData.tip}`, 150, tipY + 128);
 
@@ -193,29 +203,36 @@ export async function generateA4SheetPages(model, stepsPerPage = 8) {
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Card-style red background matching Plus-Plus instruction sheets
-    ctx.fillStyle = '#b51822';
+    // Pure white ink-saving background
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
 
     // Header bar
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#1a1a1a';
     ctx.font = 'bold 74px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
     ctx.textBaseline = 'middle';
     ctx.fillText(
       `${model.emoji || '🧱'} ${model.title} — 3D 積木列印說明卡`,
       90,
-      105
+      96
     );
 
     ctx.textAlign = 'right';
     ctx.font = 'bold 54px "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-    ctx.fillStyle = '#ffe5e7';
+    ctx.fillStyle = '#444444';
     ctx.fillText(
       `第 ${pageIdx + 1} / ${totalPages} 頁`,
       W - 90,
-      105
+      96
     );
     ctx.textAlign = 'left';
+
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(80, 156);
+    ctx.lineTo(W - 80, 156);
+    ctx.stroke();
 
     const cols = 4;
     const rows = 2;
@@ -239,10 +256,13 @@ export async function generateA4SheetPages(model, stepsPerPage = 8) {
       const stepData = model.steps[sIdx];
       const parts = getStepPartsSummary(stepData);
 
-      // Cell card
-      drawRoundedRect(ctx, x, y, cellW, cellH, 42);
-      ctx.fillStyle = '#fff5f3';
+      // Cell card (white background + crisp border for ink saving)
+      drawRoundedRect(ctx, x, y, cellW, cellH, 36);
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#4a4e69';
+      ctx.stroke();
 
       // Step number
       ctx.fillStyle = '#222222';
